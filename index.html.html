@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sâm Thượng Hạng - Cửa Hàng Bán Sâm Uy Tín</title>
+    <style>
+        /* CSS Reset & Cơ bản */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: #1e3a2b; /* Màu xanh lá đậm sang trọng */
+            color: #fff;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #d4af37; /* Màu vàng kim */
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 1.5rem;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: #d4af37;
+        }
+
+        /* Banner Hero */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 5rem 1rem;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #d4af37;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-primary {
+            background-color: #d4af37;
+            color: #1e3a2b;
+            padding: 0.8rem 1.8rem;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background-color: #b8952b;
+        }
+
+        /* Danh mục sản phẩm */
+        .container {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 1rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #1e3a2b;
+            font-size: 2rem;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .product-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: #1e3a2b;
+        }
+
+        .product-desc {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 1rem;
+            flex-grow: 1;
+        }
+
+        .product-price {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #c0392b;
+            margin-bottom: 1rem;
+        }
+
+        /* Cam kết & Uy tín */
+        .features {
+            background-color: #eef2f0;
+            padding: 3rem 1rem;
+            margin-top: 3rem;
+        }
+
+        .features-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            text-align: center;
+        }
+
+        .feature-item {
+            padding: 1.5rem;
+            background: white;
+            border-radius: 8px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1e3a2b;
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 3rem;
+        }
+
+        /* Modal giỏ hàng / thông báo */
+        .cart-count {
+            background: #c0392b;
+            color: white;
+            border-radius: 50%;
+            padding: 0.2rem 0.5rem;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">🌿 SÂM THƯỢNG HẠNG</div>
+        <nav>
+            <a href="#home">Trang Chủ</a>
+            <a href="#products">Sản Phẩm</a>
+            <a href="#features">Cam Kết</a>
+            <a href="#cart">Giỏ Hàng <span class="cart-count" id="cartCount">0</span></a>
+        </nav>
+    </header>
+
+    <!-- Banner -->
+    <section class="hero" id="home">
+        <h1>Sâm Củ Chính Hãng - Dưỡng Sinh Quốc Bảo</h1>
+        <p>Chuyên cung cấp các dòng Nhân sâm Hàn Quốc, Sâm Ngọc Linh cao cấp 100% tự nhiên.</p>
+        <a href="#products" class="btn-primary">Khám Phá Ngay</a>
+    </section>
+
+    <!-- Sản Phẩm -->
+    <section class="container" id="products">
+        <h2 class="section-title">Sản Phẩm Nổi Bật</h2>
+        <div class="product-grid">
+
+            <!-- Sản phẩm 1 -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1563865436874-9aef32095fad?auto=format&fit=crop&w=500&q=80" alt="Sâm Củ Tươi" class="product-img">
+                <div class="product-info">
+                    <h3 class="product-title">Sâm Tươi Hàn Quốc (6 Năm Tuổi)</h3>
+                    <p class="product-desc">Củ sâm tươi nguyên chất nhập khẩu trực tiếp từ Geumsan, bổ sung sinh lực toàn diện.</p>
+                    <div class="product-price">2.800.000 ₫ / Kg</div>
+                    <button class="btn-primary" onclick="addToCart('Sâm Tươi Hàn Quốc')">Thêm Vào Giỏ</button>
+                </div>
+            </div>
+
+            <!-- Sản phẩm 2 -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1514733670139-4d87a1941d55?auto=format&fit=crop&w=500&q=80" alt="Hồng Sâm Củ Khô" class="product-img">
+                <div class="product-info">
+                    <h3 class="product-title">Hồng Sâm Củ Khô Hộp Thiếc</h3>
+                    <p class="product-desc">Hồng sâm chế biến cao cấp, lưu trữ được lâu, thích hợp làm quà biếu sang trọng.</p>
+                    <div class="product-price">1.950.000 ₫</div>
+                    <button class="btn-primary" onclick="addToCart('Hồng Sâm Củ Khô')">Thêm Vào Giỏ</button>
+                </div>
+            </div>
+
+            <!-- Sản phẩm 3 -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=500&q=80" alt="Cao Hồng Sâm" class="product-img">
+                <div class="product-info">
+                    <h3 class="product-title">Cao Hồng Sâm Đậm Đặc</h3>
+                    <p class="product-desc">Chiết xuất hồng sâm nguyên chất, tiện lợi sử dụng hàng ngày cho người bận rộn.</p>
+                    <div class="product-price">1.200.000 ₫</div>
+                    <button class="btn-primary" onclick="addToCart('Cao Hồng Sâm Đậm Đặc')">Thêm Vào Giỏ</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Cam kết chất lượng -->
+    <section class="features" id="features">
+        <h2 class="section-title">Tại Sao Chọn Chúng Tôi?</h2>
+        <div class="features-grid">
+            <div class="feature-item">
+                <h3>📜 Nguồn Gốc Rõ Ràng</h3>
+                <p>Đầy đủ giấy tờ kiểm định CO/CQ và An toàn vệ sinh thực phẩm.</p>
+            </div>
+            <div class="feature-item">
+                <h3>🚀 Giao Hàng Hỏa Tốc</h3>
+                <p>Đóng gói cẩn thận, giao hàng toàn quốc nhanh chóng.</p>
+            </div>
+            <div class="feature-item">
+                <h3>💎 Cam Kết 200%</h3>
+                <p>Đền bù gấp đôi nếu phát hiện hàng giả, hàng kém chất lượng.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Sâm Thượng Hạng. Tất cả quyền được bảo lưu.</p>
+        <p>Địa chỉ: 123 Đường Sâm Quy, Quận 1, TP. Hồ Chí Minh | Hotline: 0900 123 456</p>
+    </footer>
+
+    <!-- JavaScript xử lý đơn giản -->
+    <script>
+        let count = 0;
+        function addToCart(productName) {
+            count++;
+            document.getElementById('cartCount').innerText = count;
+            alert('Đã thêm "' + productName + '" vào giỏ hàng!');
+        }
+    </script>
+</body>
+</html>
